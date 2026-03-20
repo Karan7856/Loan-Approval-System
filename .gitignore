@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+*.db
+*.sqlite3
+
+# Model artifacts (large binary — retrained on deploy)
+backend/model/best_model.pkl
+backend/model/metrics.json
+backend/model/feature_importance.json
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# OS
+.DS_Store
+Thumbs.db
