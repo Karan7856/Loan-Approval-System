@@ -62,10 +62,10 @@ App: http://localhost:5173
 
 | Model | Accuracy | F1 Score |
 |-------|----------|----------|
-| Random Forest | ~89% | ~93% |
-| Logistic Regression | ~88% | ~92% |
-| Decision Tree | ~81% | ~88% |
-| KNN | ~79% | ~86% |
+| Random Forest | ~98.2% | ~98.6% ← selected |
+| Decision Tree | ~98.1% | ~98.5% |
+| Logistic Regression | ~92.3% | ~93.7% |
+| KNN | ~89.6% | ~91.3% |
 
 **Best model: Random Forest** (selected automatically)
 
