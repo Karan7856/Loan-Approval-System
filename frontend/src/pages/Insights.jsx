@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import api from '../api/axios'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend,
-  RadarChart, Radar, PolarGrid, PolarAngleAxis, ResponsiveContainer
+  ResponsiveContainer
 } from 'recharts'
 
 export default function Insights() {
@@ -82,10 +82,10 @@ export default function Insights() {
         <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6">
           <h3 className="font-semibold text-blue-800 mb-3">📌 Key Insights</h3>
           <ul className="text-sm text-blue-700 space-y-2 list-disc list-inside">
-            <li>Credit History is the strongest predictor of loan approval</li>
-            <li>Higher applicant income significantly improves approval chances</li>
+            <li>CIBIL score (~80%) is by far the strongest predictor of loan approval</li>
+            <li>Higher annual income and asset values improve approval chances</li>
             <li>Graduates are approved more often than non-graduates</li>
-            <li>Semiurban properties have the highest approval rate</li>
+            <li>Loan amount and term have a moderate impact on the decision</li>
             <li>SMOTE was used to handle class imbalance during training</li>
           </ul>
         </div>
