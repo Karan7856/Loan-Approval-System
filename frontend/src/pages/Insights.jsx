@@ -79,7 +79,7 @@ export default function Insights() {
         )}
 
         {/* Key insights */}
-        <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6">
+        <div className="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-6">
           <h3 className="font-semibold text-blue-800 mb-3">📌 Key Insights</h3>
           <ul className="text-sm text-blue-700 space-y-2 list-disc list-inside">
             <li>CIBIL score (~80%) is by far the strongest predictor of loan approval</li>
@@ -88,6 +88,18 @@ export default function Insights() {
             <li>Loan amount and term have a moderate impact on the decision</li>
             <li>SMOTE was used to handle class imbalance during training</li>
           </ul>
+        </div>
+
+        {/* Dataset disclaimer */}
+        <div className="bg-yellow-50 border border-yellow-300 rounded-2xl p-6">
+          <h3 className="font-semibold text-yellow-800 mb-2">⚠️ About the High Accuracy</h3>
+          <p className="text-sm text-yellow-700 leading-relaxed">
+            This model achieves ~98% accuracy because the training dataset is <strong>synthetically generated</strong> (sourced from Kaggle).
+            The data was created with CIBIL score as the near-perfect separator — a simple threshold of CIBIL ≥ 550 alone achieves 95.4% accuracy.
+            All income and loan values are round multiples of ₹1,00,000, which is not representative of real-world data.
+            The high accuracy reflects the simplicity of the dataset, not a flaw in the ML pipeline.
+            In production, real loan decisions involve many more nuanced factors.
+          </p>
         </div>
       </div>
     </div>
