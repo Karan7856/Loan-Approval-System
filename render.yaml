@@ -2,6 +2,7 @@ services:
   - type: web
     name: loan-approval-api
     runtime: python
+    rootDir: backend
     buildCommand: pip install -r requirements.txt && python ml/train.py
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
@@ -10,4 +11,8 @@ services:
       - key: ALGORITHM
         value: HS256
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
-        value: 30
+        value: 60
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:5173
+      - key: TRAIN_N_JOBS
+        value: "1"

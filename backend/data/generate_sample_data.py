@@ -1,58 +1,73 @@
 """
-Generates a realistic synthetic loan approval dataset (loan_data.csv).
-Run this if you don't have a real dataset.
+Generates a fallback synthetic dataset matching the Credit Risk Dataset schema
+(backend/data/credit_risk_dataset.csv) for offline testing if the benchmark CSV
+is unavailable.
 """
-import pandas as pd
+import os
 import numpy as np
+import pandas as pd
 
 np.random.seed(42)
-n = 614
+n = 3000
 
-genders       = np.random.choice(["Male", "Female"], n, p=[0.81, 0.19])
-married       = np.random.choice(["Yes", "No"], n, p=[0.65, 0.35])
-dependents    = np.random.choice(["0", "1", "2", "3+"], n, p=[0.57, 0.17, 0.16, 0.10])
-education     = np.random.choice(["Graduate", "Not Graduate"], n, p=[0.78, 0.22])
-self_employed = np.random.choice(["Yes", "No"], n, p=[0.14, 0.86])
-app_income    = np.random.randint(1500, 15000, n)
-coapp_income  = np.random.choice([0, 1000, 2000, 3000, 4000], n, p=[0.4, 0.2, 0.2, 0.1, 0.1])
-loan_amount   = np.random.randint(50, 700, n)
-loan_term     = np.random.choice([120, 180, 240, 300, 360, 480], n, p=[0.03, 0.04, 0.04, 0.08, 0.77, 0.04])
-credit_hist   = np.random.choice([1.0, 0.0], n, p=[0.84, 0.16])
-property_area = np.random.choice(["Urban", "Semiurban", "Rural"], n, p=[0.38, 0.37, 0.25])
-
-# Approval logic: credit history + income are dominant
-score = (
-    credit_hist * 3
-    + (app_income > 4000).astype(int) * 1.5
-    + (coapp_income > 0).astype(int) * 0.5
-    + (education == "Graduate").astype(int) * 0.5
-    + np.random.normal(0, 0.5, n)
+person_age = np.random.randint(21, 65, n)
+person_income = np.random.lognormal(mean=10.9, sigma=0.55, size=n).astype(int)
+person_income = np.clip(person_income, 12000, 350000)
+person_home_ownership = np.random.choice(
+    ["RENT", "MORTGAGE", "OWN", "OTHER"], n, p=[0.50, 0.41, 0.08, 0.01]
 )
-loan_status = np.where(score >= 3.5, "Y", "N")
+person_emp_length = np.clip(
+    np.random.exponential(scale=4.5, size=n).round(1), 0, person_age - 18
+)
+loan_intent = np.random.choice(
+    ["EDUCATION", "MEDICAL", "VENTURE", "PERSONAL", "DEBTCONSOLIDATION", "HOMEIMPROVEMENT"],
+    n,
+)
+loan_grade = np.random.choice(
+    ["A", "B", "C", "D", "E", "F", "G"], n, p=[0.33, 0.32, 0.20, 0.11, 0.03, 0.008, 0.002]
+)
+loan_amnt = np.clip(
+    (person_income * np.random.uniform(0.05, 0.45, n)).astype(int), 1000, 35000
+)
+grade_rate_base = {"A": 7.5, "B": 10.5, "C": 13.0, "D": 15.5, "E": 17.5, "F": 19.5, "G": 21.0}
+loan_int_rate = np.round(
+    [grade_rate_base[g] + np.random.normal(0, 1.0) for g in loan_grade], 2
+)
+loan_percent_income = np.round(loan_amnt / person_income, 2)
+cb_person_default_on_file = np.random.choice(["N", "Y"], n, p=[0.82, 0.18])
+cb_person_cred_hist_length = np.clip(
+    np.random.randint(2, 20, n), 2, person_age - 18
+)
 
-# Introduce ~15% missing values in some columns
-def add_missing(arr, rate=0.05):
-    mask = np.random.random(len(arr)) < rate
-    result = arr.astype(object)
-    result[mask] = np.nan
-    return result
+# Probabilistic default log-odds (noisy, realistic ~22% default rate)
+grade_num = np.array([{"A": 1, "B": 2, "C": 3, "D": 4, "E": 5, "F": 6, "G": 7}[g] for g in loan_grade])
+logits = (
+    -3.4
+    + 4.5 * loan_percent_income
+    + 0.45 * (grade_num - 2)
+    + 0.8 * (cb_person_default_on_file == "Y").astype(float)
+    + 0.6 * (person_home_ownership == "RENT").astype(float)
+    - 0.04 * person_emp_length
+    + np.random.normal(0, 0.7, n)
+)
+probs = 1.0 / (1.0 + np.exp(-logits))
+loan_status = (np.random.random(n) < probs).astype(int)
 
 df = pd.DataFrame({
-    "Loan_ID":           [f"LP{str(i).zfill(6)}" for i in range(1, n+1)],
-    "Gender":            add_missing(genders, 0.02),
-    "Married":           add_missing(married, 0.01),
-    "Dependents":        add_missing(dependents, 0.02),
-    "Education":         education,
-    "Self_Employed":     add_missing(self_employed, 0.03),
-    "ApplicantIncome":   app_income,
-    "CoapplicantIncome": coapp_income,
-    "LoanAmount":        add_missing(loan_amount.astype(float), 0.04),
-    "Loan_Amount_Term":  add_missing(loan_term.astype(float), 0.02),
-    "Credit_History":    add_missing(credit_hist, 0.08),
-    "Property_Area":     property_area,
-    "Loan_Status":       loan_status,
+    "person_age": person_age,
+    "person_income": person_income,
+    "person_home_ownership": person_home_ownership,
+    "person_emp_length": person_emp_length,
+    "loan_intent": loan_intent,
+    "loan_grade": loan_grade,
+    "loan_amnt": loan_amnt,
+    "loan_int_rate": loan_int_rate,
+    "loan_status": loan_status,
+    "loan_percent_income": loan_percent_income,
+    "cb_person_default_on_file": cb_person_default_on_file,
+    "cb_person_cred_hist_length": cb_person_cred_hist_length,
 })
 
-df.to_csv("loan_data.csv", index=False)
-print(f"Generated loan_data.csv with {len(df)} rows")
-print(df["Loan_Status"].value_counts())
+out_path = os.path.join(os.path.dirname(__file__), "credit_risk_dataset.csv")
+df.to_csv(out_path, index=False)
+print(f"Generated {out_path} with {len(df)} rows | Default rate: {loan_status.mean():.2%}")

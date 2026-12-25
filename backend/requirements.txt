@@ -4,7 +4,6 @@ pydantic
 scikit-learn
 pandas
 numpy
-imbalanced-learn
 joblib
 sqlalchemy
 python-dotenv

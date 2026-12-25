@@ -1,4 +1,5 @@
 import { Component } from 'react'
+import { IconAlert } from './Icons'
 
 export default class ErrorBoundary extends Component {
   constructor(props) {
@@ -17,18 +18,20 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-          <div className="bg-white rounded-2xl shadow-md p-8 max-w-md text-center">
-            <div className="text-5xl mb-4">⚠️</div>
-            <h2 className="text-xl font-bold text-gray-800 mb-2">Something went wrong</h2>
-            <p className="text-gray-500 text-sm mb-6">
-              {this.state.error?.message || 'An unexpected error occurred.'}
+        <div className="min-h-screen bg-mesh flex items-center justify-center px-4">
+          <div className="bg-white border border-slate-200/80 rounded-2xl shadow-card p-8 max-w-md w-full text-center">
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-4">
+              <IconAlert className="w-6 h-6" />
+            </div>
+            <h2 className="text-xl font-bold text-slate-900 mb-2">Something went wrong</h2>
+            <p className="text-slate-500 text-sm mb-6">
+              {this.state.error?.message || 'An unexpected error occurred while rendering this view.'}
             </p>
             <button
               onClick={() => { this.setState({ hasError: false }); window.location.href = '/' }}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-xl transition"
+              className="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-6 py-2.5 rounded-xl text-sm shadow-sm transition"
             >
-              Go Home
+              Return Home
             </button>
           </div>
         </div>
