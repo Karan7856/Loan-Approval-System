@@ -5,11 +5,15 @@
 Full-stack machine learning application for real-time loan approval prediction, default risk scoring, and counterfactual decision explainability.
 
 [![CI](https://github.com/Karan7856/Loan-Approval-System/actions/workflows/ci.yml/badge.svg)](https://github.com/Karan7856/Loan-Approval-System/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://loan-approval-system-opal.vercel.app)
+[![API Docs](https://img.shields.io/badge/API%20Docs-Render-46E3B7?logo=render&logoColor=0f172a)](https://loan-approval-system-0aq6.onrender.com/docs)
 ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
 ![React 18](https://img.shields.io/badge/React-18%20%2B%20Vite-61DAFB?logo=react&logoColor=0f172a)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-ML%20Pipeline-F7931E?logo=scikitlearn&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-4f46e5.svg)
+
+**[Try the Live App](https://loan-approval-system-opal.vercel.app)** · **[Interactive Swagger API](https://loan-approval-system-0aq6.onrender.com/docs)**
 
 </div>
 
